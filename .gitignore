@@ -1,0 +1,49 @@
+# Android Studio and IDE files
+*.iml
+.idea/
+.vscode/
+
+# Gradle and Kotlin caches
+.gradle/
+.kotlin/
+
+# Local configuration
+local.properties
+
+# Generated build files
+build/
+captures/
+.externalNativeBuild/
+.cxx/
+out/
+
+# Android generated packages
+*.apk
+*.aab
+*.ap_
+
+# Release signing credentials
+*.jks
+*.keystore
+keystore.properties
+signing.properties
+key.properties
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+secrets.properties
+
+# Python backend cache
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
