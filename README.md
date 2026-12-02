@@ -1,4 +1,4 @@
-# Avatar Tellekynezix – Multimodal Input and Avatar Motion Synchronization
+# Avatar Tellekynezix - Android Control System and CI/CD Pipeline
 
 ## Project Information
 
@@ -622,6 +622,603 @@ Tonika Devi Avanigadda
 SE 640 – Foundations of Software Engineering
 
 Midterm Exam – UI-03, Ticket #55
+
+St. Cloud State University
+
+Fall 2026
+
+
+---
+
+# Final Exam - UI-04: Automated Android CI/CD Pipeline
+
+## 24. Final Exam Overview
+
+The Final Exam implementation extends the Avatar Tellekynezix Android application with an automated Continuous Integration and Continuous Delivery pipeline using GitHub Actions.
+
+The pipeline automates source code validation, unit testing, Android Lint, application packaging, secure release signing, signature verification, Android App Bundle validation, artifact distribution, and versioned GitHub release publication.
+
+The implementation preserves the functionality developed during the previous assignments.
+
+| Assignment | Engineering Ticket | Implementation |
+|---|---|---|
+| Lab 3 | UI-01 | Interactive 3D Avatar visualization |
+| Project 1 | UI-02 | Real-time telemetry dashboard |
+| Midterm Exam | UI-03 | Multimodal input and motion synchronization |
+| Final Exam | UI-04 | Automated Android CI/CD pipeline |
+
+## 25. Final Exam Objectives
+
+- Automate Android application builds.
+- Execute unit tests automatically.
+- Perform Android Lint analysis.
+- Generate debug APK artifacts.
+- Generate signed release APK and AAB packages.
+- Protect signing credentials using GitHub Secrets.
+- Verify APK and AAB signatures.
+- Validate Android App Bundle structure using Bundletool.
+- Publish versioned GitHub releases automatically.
+- Preserve previous application functionality.
+- Validate the signed release application on an Android emulator.
+
+## 26. Repository Information
+
+Repository:
+
+https://github.com/TonikaDevi/AvatarTellekynezix-Android
+
+Primary branch: main
+
+Release version: v1.0.0
+
+Release commit: 0887b25
+
+Release page:
+
+https://github.com/TonikaDevi/AvatarTellekynezix-Android/releases/tag/v1.0.0
+
+GitHub Actions:
+
+https://github.com/TonikaDevi/AvatarTellekynezix-Android/actions
+
+## 27. CI/CD Project Structure
+
+    AvatarTellekynezix/
+    |-- .github/
+    |   |-- workflows/
+    |       |-- android-ci.yml
+    |       |-- android-release.yml
+    |-- app/
+    |-- backend/
+    |-- gradle/
+    |-- .gitignore
+    |-- build.gradle.kts
+    |-- gradle.properties
+    |-- gradlew
+    |-- gradlew.bat
+    |-- settings.gradle.kts
+    |-- README.md
+
+The existing motion, telemetry, visualization, and testing modules remain part of the application.
+
+## 28. CI/CD Architecture
+
+    Developer Source Code
+             |
+             v
+       GitHub Repository
+             |
+             v
+       GitHub Actions CI
+             |
+             v
+       Environment Setup
+             |
+             v
+         Unit Tests
+             |
+             v
+         Android Lint
+             |
+             v
+        Debug APK Build
+             |
+             v
+       Validation Artifacts
+
+Release workflow:
+
+    Manual Trigger or Version Tag
+             |
+             v
+       Environment Setup
+             |
+             v
+       Unit Tests and Lint
+             |
+             v
+       Secure Signing Setup
+             |
+             v
+       Signed APK and AAB
+             |
+             v
+       Signature Verification
+             |
+             v
+       Bundletool Validation
+             |
+             v
+       Artifact Upload
+             |
+             v
+       GitHub Release Publication
+       (Version Tag Trigger Only)
+
+The release publication job depends on successful completion of the release build and validation job.
+
+## 29. Continuous Integration Workflow
+
+Workflow file:
+
+    .github/workflows/android-ci.yml
+
+The CI workflow prepares the Android build environment and executes automated validation.
+
+The workflow includes:
+
+- Source code checkout.
+- Java environment configuration.
+- Android SDK configuration.
+- Android SDK Platform 37 installation.
+- Gradle configuration.
+- Gradle execution permission setup.
+- Build environment verification.
+- Automated unit testing.
+- Android Lint analysis.
+- Debug APK generation.
+- Build artifact distribution.
+
+The CI workflow provides early feedback when source code or build configuration changes introduce problems.
+
+## 30. Continuous Delivery Workflow
+
+Workflow file:
+
+    .github/workflows/android-release.yml
+
+Workflow name:
+
+    Android Release Pipeline
+
+Supported triggers:
+
+- Manual workflow execution on the main branch.
+- Push of a version tag beginning with v.
+
+The release workflow contains two jobs:
+
+1. Build and Verify Signed Android Release.
+2. Publish GitHub Release.
+
+The publication job executes only for version-tag triggers and only after successful release validation.
+
+Manual workflow execution generates and validates release artifacts without automatically publishing a GitHub release.
+
+## 31. CI/CD Build Environment
+
+| Component | Configuration |
+|---|---|
+| CI/CD platform | GitHub Actions |
+| Hosted runner | ubuntu-latest |
+| Java distribution | Eclipse Temurin |
+| Java version | 25 |
+| Gradle version | 9.6.0 |
+| Android SDK platform | android-37.0 |
+| Android command-line tools | 14742923 |
+| Android SDK channel | 3 |
+| Bundletool version | 1.18.1 |
+| APK signature verification | apksigner |
+| AAB signature verification | jarsigner |
+| Release distribution | GitHub Releases |
+| Artifact retention | 14 days |
+
+The hosted Linux runner provides an automated build environment independent of the local Windows development computer.
+
+## 32. Secure Android Release Signing
+
+Android release signing credentials are stored using GitHub Actions repository secrets.
+
+The following secrets are configured:
+
+- ANDROID_KEYSTORE_BASE64
+- ANDROID_KEYSTORE_PASSWORD
+- ANDROID_KEY_ALIAS
+- ANDROID_KEY_PASSWORD
+
+The Base64-encoded keystore is decoded into a temporary runner directory during release execution.
+
+Base64 is an encoding mechanism, not encryption. Credential protection is provided by GitHub Secrets and restricted workflow access.
+
+The workflow checks that all required signing secrets are available before generating release packages.
+
+The temporary keystore is created with restricted file permissions.
+
+Signing credentials are supplied to Gradle through environment variables.
+
+The temporary keystore is removed after workflow execution, including when earlier steps fail.
+
+Private signing credentials must not be committed to the repository or included in submission archives.
+
+## 33. Automated Release Build
+
+The release workflow executes:
+
+    ./gradlew assembleRelease bundleRelease --stacktrace --no-configuration-cache
+
+Generated APK:
+
+    app/build/outputs/apk/release/app-release.apk
+
+Generated Android App Bundle:
+
+    app/build/outputs/bundle/release/app-release.aab
+
+The APK is used for direct Android installation and runtime testing.
+
+The AAB is an Android publishing format suitable for distribution workflows that generate device-specific APK packages.
+
+The project does not claim publication to Google Play.
+
+## 34. APK Signature Verification
+
+The release workflow locates the Android SDK apksigner executable and verifies the signed APK.
+
+Verification command:
+
+    apksigner verify --verbose --print-certs app-release.apk
+
+The workflow checks that the expected APK exists before verification.
+
+The APK signature verification step completed successfully during the release pipeline execution.
+
+## 35. AAB Signature Verification
+
+The Android App Bundle signature is checked using jarsigner.
+
+Verification command:
+
+    jarsigner -verify -verbose -certs app-release.aab
+
+The workflow records the verification output and checks for the message:
+
+    jar verified
+
+The verification step completed successfully.
+
+The verification output included certificate and archive consistency warnings. These warnings did not prevent the workflow from completing.
+
+Successful signature verification does not establish that every possible security or archive compatibility issue has been eliminated.
+
+## 36. Android App Bundle Validation
+
+An additional validation step was implemented using Google Bundletool version 1.18.1.
+
+Validation command:
+
+    java -jar bundletool.jar validate --bundle=app-release.aab
+
+Bundletool examines the Android App Bundle structure and module contents.
+
+The validation step completed successfully with the following workflow message:
+
+    Android App Bundle validation completed successfully.
+
+A Protobuf-related sun.misc.Unsafe deprecation warning appeared during execution but did not prevent validation.
+
+Bundletool structural validation complements signature verification rather than replacing it.
+
+## 37. Automated Artifact Distribution
+
+The release workflow uploads three artifact collections:
+
+| Artifact | Purpose |
+|---|---|
+| AvatarTellekynezix-release-APK | Signed Android APK |
+| AvatarTellekynezix-release-AAB | Signed Android App Bundle |
+| release-validation-reports | Unit test and Android Lint reports |
+
+The configured GitHub Actions artifact retention period is 14 days.
+
+Validation reports are uploaded using an always-execute condition so available diagnostic information can be retained when earlier steps fail.
+
+## 38. Versioned Release Publication
+
+The first versioned release was created using an annotated Git tag.
+
+Commands:
+
+    git tag -a v1.0.0 -m "Avatar Tellekynezix v1.0.0 - SE640 Final Exam UI-04"
+    git push origin v1.0.0
+
+The tag push triggered the Android Release Pipeline.
+
+After successful application building, signing, and validation, the publication job automatically created the GitHub release.
+
+Release title:
+
+    Avatar Tellekynezix v1.0.0
+
+The release was published by github-actions rather than manually uploading the application packages.
+
+## 39. Published Release Assets
+
+| Asset | Size |
+|---|---:|
+| app-release.apk | 25.3 MB |
+| app-release.aab | 16.1 MB |
+| Source code (ZIP) | GitHub-generated archive |
+| Source code (TAR.GZ) | GitHub-generated archive |
+
+GitHub displayed SHA-256 digest information for the uploaded APK and AAB assets.
+
+The signed APK was downloaded and installed on the Pixel 6 API 35 emulator.
+
+## 40. Final Exam Workflow Results
+
+| Validation Activity | Result |
+|---|---|
+| Continuous integration workflow | Passed |
+| Automated unit test task | Passed |
+| Android Lint task | Passed |
+| Signed APK generation | Passed |
+| Signed AAB generation | Passed |
+| APK signature verification | Passed |
+| AAB signature verification | Passed |
+| Bundletool validation | Passed |
+| Release artifact upload | Passed |
+| Version tag trigger | Passed |
+| Automated GitHub release publication | Passed |
+
+Observed version-tag workflow results:
+
+- Workflow status: Success.
+- Release version: v1.0.0.
+- Total workflow duration: 2 minutes and 21 seconds.
+- Build and verification job: 2 minutes and 2 seconds.
+- Release publication job: 13 seconds.
+- Uploaded artifact collections: 3.
+
+The latest successful CI run associated with the Bundletool validation change completed in 1 minute and 28 seconds.
+
+The manual release validation workflow completed in 2 minutes and 25 seconds.
+
+## 41. Signed Release Installation
+
+The release APK was downloaded from GitHub Releases.
+
+An existing debug installation used a different signing certificate, resulting in:
+
+    INSTALL_FAILED_UPDATE_INCOMPATIBLE
+
+Android correctly prevented an incompatible application update.
+
+The existing debug application was uninstalled before installing the signed release.
+
+PowerShell commands:
+
+    & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" uninstall com.tonikadevi.avatartellekynezix
+
+    & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" install "C:\Users\tonik\OneDrive\Desktop\se640\app-release.apk"
+
+Installation result:
+
+    Performing Streamed Install
+    Success
+
+The file path should be adjusted according to the location of the downloaded APK.
+
+Uninstalling an existing application removes its locally stored application data.
+
+## 42. Signed Release Application Launch
+
+The installed release application was launched using Android Debug Bridge.
+
+    & "$env:LOCALAPPDATA\Android\Sdk\platform-tools\adb.exe" shell am start -n com.tonikadevi.avatartellekynezix/.MainActivity
+
+The application successfully launched on the Pixel 6 API 35 emulator.
+
+The 3D Avatar viewer, motion controls, sensor configuration, and telemetry dashboard remained accessible.
+
+## 43. Signed Release Runtime Validation
+
+| Validation Scenario | Result |
+|---|---|
+| Release APK installation | Passed |
+| Release application launch | Passed |
+| 3D Avatar rendering | Passed |
+| Reset View operation | Passed |
+| Accelerometer availability | Passed |
+| Gyroscope availability | Passed |
+| Sensor mode activation | Passed |
+| Gyroscope command processing | Passed |
+| Mock telemetry functionality | Passed |
+| Changing mock telemetry values | Passed |
+| Backend error display | Passed |
+| Successful release Live Mode connection | Not verified |
+
+The release application displayed increasing motion command sequence numbers while gyroscope input was active.
+
+Observed command sequence numbers included 424 and 593.
+
+The signed release retained the core functionality implemented during the previous assignments.
+
+## 44. Release Telemetry Observations
+
+| Measurement | Observation 1 | Observation 2 |
+|---|---:|---:|
+| Latency | 42.7 ms | 46.0 ms |
+| Throughput | 536.9 kbps | 173.5 kbps |
+| Packet loss | 0.7% | 0.5% |
+| RSSI | -47 dBm | -86 dBm |
+| SNR | 5.6 dB | 16.2 dB |
+| Connection status | CONNECTED | CONNECTED |
+| Avatar status | ACTIVE | ACTIVE |
+| System warnings | No warnings | No warnings |
+
+These measurements were generated by the mock telemetry source and do not represent physical network measurements.
+
+Live Mode displayed an ERROR connection status, unavailable measurements, and a backend retry warning.
+
+This confirms error-state presentation in the release application but does not establish successful release backend connectivity.
+
+## 45. Development Challenges and Resolutions
+
+### Android SDK Configuration
+
+Initial CI executions encountered Android SDK configuration problems.
+
+The workflow was updated to use the appropriate Android command-line tools and Android SDK Platform 37 package identifier.
+
+### Gradle Plugin Compatibility
+
+A redundant Foojay plugin dependency was removed to improve CI compatibility.
+
+Subsequent CI workflow executions completed successfully.
+
+### Release Signature Compatibility
+
+Android rejected installation over an existing application signed with a different certificate.
+
+The previous debug installation was removed before installing the signed release APK.
+
+### Android App Bundle Validation
+
+Bundletool validation was added to complement the existing AAB signature verification.
+
+The updated workflow successfully validated the Android App Bundle.
+
+### Java Dependency Warnings
+
+Protobuf-related deprecation warnings appeared during Bundletool execution.
+
+These warnings did not prevent successful release validation.
+
+## 46. Reproducing the CI/CD Pipeline
+
+### Continuous Integration
+
+1. Clone the GitHub repository.
+2. Open the project in Android Studio.
+3. Synchronize Gradle.
+4. Make the required source code changes.
+5. Commit the changes.
+6. Push the changes to the configured repository branch.
+7. Open GitHub Actions.
+8. Inspect the Android CI Pipeline results.
+
+### Manual Release Validation
+
+1. Configure the required GitHub Actions signing secrets.
+2. Open the repository Actions tab.
+3. Select Android Release Pipeline.
+4. Select Run workflow.
+5. Select the main branch.
+6. Start the workflow.
+7. Review the build and validation results.
+8. Download the generated artifacts.
+
+### Publishing a New Release
+
+Create a new unused version tag after validating the source code.
+
+Example:
+
+    git tag -a v1.0.1 -m "Avatar Tellekynezix v1.0.1"
+    git push origin v1.0.1
+
+The version-tag trigger initiates release validation and automatic GitHub release publication.
+
+The example version should only be created when a new release is required.
+
+## 47. Security Practices and Limitations
+
+- Signing credentials are stored using GitHub Secrets.
+- The private release keystore is not intended for source control.
+- Temporary signing files are removed after workflow execution.
+- The default workflow permission is contents: read.
+- The release publication job receives contents: write permission.
+- Release publication depends on successful build and validation.
+- The existing local automated test suite contains 34 previously passed tests.
+- The CI/CD workflow executes unit tests and Android Lint.
+- Instrumented emulator tests were previously executed locally and are not claimed as automated release workflow tests.
+- Runtime release validation was performed on an Android emulator.
+- Physical Android device testing was not performed.
+- Physical robotic hardware was not connected.
+- Successful Live Mode backend connectivity was not verified in the signed release.
+- Production backend communication should use HTTPS and authentication.
+- The application has not been published to Google Play.
+- Additional dependency scanning and security testing would improve production readiness.
+
+## 48. Future Enhancements
+
+- Automated emulator-based instrumentation testing in CI.
+- Automated release installation smoke tests.
+- Dependency vulnerability scanning.
+- Software Bill of Materials generation.
+- Artifact provenance and attestation.
+- Automated release checksum verification.
+- Protected release environments and approval policies.
+- Secure HTTPS backend integration.
+- Physical Android device testing.
+- Physical Avatar hardware integration.
+- Google Play deployment automation.
+
+## 49. Final Exam Conclusion
+
+The UI-04 implementation establishes an automated Android CI/CD pipeline for the Avatar Tellekynezix application.
+
+GitHub Actions successfully automated unit testing, Android Lint, release package generation, secure signing, signature verification, Android App Bundle validation, artifact distribution, and versioned release publication.
+
+The v1.0.0 release was automatically published with signed APK and AAB packages.
+
+The downloaded release APK was successfully installed and launched on the Pixel 6 API 35 emulator.
+
+Runtime validation demonstrated that the existing 3D visualization, motion processing, mock telemetry, and backend error presentation remained functional.
+
+The implementation provides a reproducible foundation for future Android application releases and additional production deployment capabilities.
+
+## 50. Final Exam References
+
+Android Developers. (n.d.). Sign your app. https://developer.android.com/studio/publish/app-signing
+
+Android Developers. (n.d.). Build your app from the command line. https://developer.android.com/build/building-cmdline
+
+Android Developers. (n.d.). apksigner. https://developer.android.com/tools/apksigner
+
+Android Developers. (n.d.). bundletool. https://developer.android.com/tools/bundletool
+
+GitHub. (n.d.). Understanding GitHub Actions. https://docs.github.com/en/actions/about-github-actions/understanding-github-actions
+
+GitHub. (n.d.). Using secrets in GitHub Actions. https://docs.github.com/en/actions/security-for-github-actions/security-guides/using-secrets-in-github-actions
+
+GitHub. (n.d.). Storing and sharing data from a workflow. https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts
+
+GitHub. (n.d.). Managing releases in a repository. https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository
+
+Gradle. (n.d.). Gradle user manual. https://docs.gradle.org/current/userguide/userguide.html
+
+Google. (n.d.). Bundletool. GitHub. https://github.com/google/bundletool
+
+## Final Exam Author
+
+Tonika Devi Avanigadda
+
+SE 640 - Foundations of Software Engineering
+
+Final Exam - Engineering Ticket UI-04
+
+Instructor: Dr. Adriano Cavalcanti
 
 St. Cloud State University
 
