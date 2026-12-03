@@ -85,4 +85,3 @@ class ShufflerAPI(QObject):
                 print("8 Channel Data Removal complete.")
         except Exception as e:
             print("Error during cleanup: ", e)
-
